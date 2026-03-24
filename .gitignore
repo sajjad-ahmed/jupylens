@@ -1,0 +1,5 @@
+.venv/
+*.pem
+create_test_notebook.py
+__pycache__/
+*.pyc
