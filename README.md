@@ -8,6 +8,8 @@
   A Chrome extension that opens, renders, and edits Jupyter Notebook (<code>.ipynb</code>) files directly in your browser — no server required.
 </p>
 
+> **Important:** This extension **does not execute or run** notebook code. It is a viewer and editor only — you can read and edit cell source text, but code cells are never executed.
+
 ---
 
 ## Download & Install

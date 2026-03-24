@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "JupyLens - Jupyter Notebook Viewer & Editor",
   "version": "1.2.0",
-  "description": "Open, view, and edit Jupyter Notebook (.ipynb) files directly in your browser with multiple themes",
+  "description": "Open, view, and edit Jupyter/IPython Notebook (.ipynb) files directly in your browser.",
   "developer": { "name": "Sajjad Ahmed Niloy" },
   "permissions": ["storage", "unlimitedStorage"],
   "action": {
