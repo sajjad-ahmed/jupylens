@@ -5,39 +5,72 @@
 <h1 align="center">JupyLens</h1>
 <p align="center"><strong>Jupyter Notebook Viewer & Editor</strong></p>
 <p align="center">
-  A Chrome extension that opens, renders, and edits Jupyter Notebook (<code>.ipynb</code>) files directly in your browser — no server required.
+  A browser extension for Chrome, Firefox, Opera, Edge, Brave, and other Chromium-based browsers that opens, renders, and edits Jupyter Notebook (<code>.ipynb</code>) files directly in your browser — no server required.
 </p>
 
 > **Important:** This extension **does not execute or run** notebook code. It is a viewer and editor only — you can read and edit cell source text, but code cells are never executed.
 
 ---
 
-## Download & Install
+## Install
 
-### Quick install (pre-built)
+### Chrome
 
-Pre-built packages are available in the [`download/`](download/) folder:
+**[Install from Chrome Web Store](https://chromewebstore.google.com/detail/naabbnjehfabpfpmiefejpfoblhfjahg)** (recommended)
 
-| File | Use case |
-|---|---|
-| `JpyLens_chrome_1.2.0.zip` | Upload to Chrome Web Store, or unzip and load as unpacked |
-| `JpyLens_chrome_1.2.0.crx` | Direct install on Chromium-based browsers with developer mode |
+> After installing, go to `chrome://extensions/` → **JupyLens** → **Details** → enable **Allow access to file URLs** to auto-open local `.ipynb` files.
 
-**Install from CRX:**
+### Firefox
 
-1. Download [`JpyLens_chrome_1.2.0.crx`](download/JpyLens_chrome_1.2.0.crx).
-2. Open `chrome://extensions/` in Chrome.
-3. Enable **Developer mode** (toggle in the top-right corner).
-4. Drag and drop the `.crx` file onto the extensions page.
+**[Install from Firefox Add-ons (AMO)](https://addons.mozilla.org/en-US/firefox/addon/jupylens/)** (recommended)
 
-**Install from ZIP:**
+### Opera, Edge, Brave & other Chromium browsers
+
+Chromium-based browsers can install Chrome extensions directly:
+
+1. Visit the **[Chrome Web Store listing](https://chromewebstore.google.com/detail/naabbnjehfabpfpmiefejpfoblhfjahg)**.
+2. **Opera:** Click **Add to Opera** (Opera supports Chrome Web Store extensions natively via the [Install Chrome Extensions](https://addons.opera.com/extensions/details/install-chrome-extensions/) add-on).
+3. **Edge:** Click **Allow extensions from other stores** (prompted on first visit) → **Add to Edge**.
+4. **Brave:** Click **Add to Brave** — Chrome Web Store works out of the box.
+
+Alternatively, load the extension manually:
+
+1. Download [`JpyLens_chrome_1.2.0.zip`](download/JpyLens_chrome_1.2.0.zip) and extract it.
+2. Open your browser's extensions page (e.g. `opera://extensions`, `edge://extensions`, `brave://extensions`).
+3. Enable **Developer mode**.
+4. Click **Load unpacked** and select the extracted folder.
+
+---
+
+### Manual install (pre-built packages)
+
+Pre-built packages are also available in the [`download/`](download/) folder:
+
+| File | Browser | Use case |
+|---|---|---|
+| `JpyLens_chrome_1.2.0.zip` | Chrome / Chromium | Unzip and load as unpacked extension |
+| `JpyLens_firefox_1.2.0.zip` | Firefox | Load as temporary add-on |
+
+<details>
+<summary>Chrome — manual install from ZIP</summary>
 
 1. Download [`JpyLens_chrome_1.2.0.zip`](download/JpyLens_chrome_1.2.0.zip) and extract it.
 2. Open `chrome://extensions/` in Chrome.
 3. Enable **Developer mode** (toggle in the top-right corner).
 4. Click **Load unpacked** and select the extracted folder.
 
-> **Important:** After installing, go to `chrome://extensions/` → **JupyLens** → **Details** → enable **Allow access to file URLs** to auto-open local `.ipynb` files.
+</details>
+
+<details>
+<summary>Firefox — manual install</summary>
+
+Firefox release builds require add-ons to be [signed by Mozilla](https://support.mozilla.org/en-US/kb/add-on-signing-in-firefox). The pre-built ZIP can only be loaded as a temporary add-on (removed on restart).
+
+1. Download [`JpyLens_firefox_1.2.0.zip`](download/JpyLens_firefox_1.2.0.zip) and **extract** it.
+2. Open `about:debugging#/runtime/this-firefox` in Firefox.
+3. Click **Load Temporary Add-on...** and select `manifest.json` from the extracted folder.
+
+</details>
 
 ---
 
@@ -54,28 +87,31 @@ Pre-built packages are available in the [`download/`](download/) folder:
 - **Rich output handling** — Displays streams, execution results, HTML tables, error tracebacks with ANSI color support, and display data.
 - **Drag & drop** — Drop a notebook file onto the viewer to open it instantly.
 
-## Installation
+## Install from Source
 
-### From source (developer mode)
-
-1. Clone or download this repository:
+For development or contributing:
 
 ```bash
 git clone https://github.com/sajjad-ahmed/jupylens.git
 ```
 
-2. Open Chrome and go to `chrome://extensions/`.
-3. Enable **Developer mode** (toggle in the top-right corner).
-4. Click **Load unpacked** and select the `chrome-extension/` folder inside this repository.
-5. The JupyLens icon appears in your toolbar.
+**Chrome:**
+
+1. Open `chrome://extensions/` and enable **Developer mode**.
+2. Click **Load unpacked** and select the `chrome-extension/` folder.
+
+**Firefox:**
+
+1. Open `about:debugging#/runtime/this-firefox`.
+2. Click **Load Temporary Add-on...** and select `manifest.json` inside `firefox-addon/`.
+
+> Firefox temporary add-ons are removed on restart. For permanent use, install from the [official AMO listing](https://addons.mozilla.org/en-US/firefox/addon/jupylens/).
 
 ### Enable local file access
 
-To auto-open `.ipynb` files from your file system (`file://` URLs):
+**Chrome:** Go to `chrome://extensions/` → **JupyLens** → **Details** → enable **Allow access to file URLs**.
 
-1. Go to `chrome://extensions/`.
-2. Find **JupyLens** and click **Details**.
-3. Enable **Allow access to file URLs**.
+**Firefox:** Firefox grants file access by default with the `<all_urls>` permission. If local files don't load, go to `about:addons` → **JupyLens** → **Permissions** and ensure data access is enabled.
 
 ## Usage
 
@@ -122,29 +158,23 @@ Click the **Line Number** button in the toolbar to toggle line numbers on code c
 
 ```
 JpyLens/
-├── chrome-extension/          # The Chrome extension (load this folder)
+├── chrome-extension/          # Chrome extension (Manifest V3)
 │   ├── manifest.json          # Manifest V3 configuration
 │   ├── background.js          # Service worker for auto-open routing
 │   ├── content_script.js      # Detects .ipynb pages and triggers redirect
 │   ├── icons/
-│   │   ├── icon16.png
-│   │   ├── icon32.png
-│   │   ├── icon48.png
-│   │   ├── icon128.png
-│   │   └── logo.png           # 256px logo for dropzone and toolbar
 │   ├── popup/
-│   │   ├── popup.html         # Extension popup UI
-│   │   ├── popup.css          # Popup styling with all 13 themes
-│   │   └── popup.js           # Theme sync and viewer launch
 │   └── viewer/
-│       ├── viewer.html        # Main notebook viewer page
-│       ├── viewer.css         # Full styling with 13 theme definitions
-│       └── viewer.js          # Rendering engine: markdown parser,
-│                              #   syntax highlighter, ANSI parser,
-│                              #   notebook viewer class
-├── download/                  # Pre-built extension packages
-│   ├── JpyLens_chrome_1.2.0.crx
-│   └── JpyLens_chrome_1.2.0.zip
+├── firefox-addon/             # Firefox add-on (Manifest V2)
+│   ├── manifest.json          # Manifest V2 with gecko ID
+│   ├── background.js          # Event page for auto-open routing
+│   ├── content_script.js      # Detects .ipynb pages and triggers redirect
+│   ├── icons/
+│   ├── popup/
+│   └── viewer/
+├── download/                  # Pre-built packages
+│   ├── JpyLens_chrome_1.2.0.zip
+│   └── JpyLens_firefox_1.2.0.zip
 ├── graphic-assets/            # Source logo and banner files
 │   ├── logo1.png
 │   └── banner-assets.png
@@ -156,7 +186,7 @@ JpyLens/
 
 ### Prerequisites
 
-- Google Chrome (version 111 or later for `color-mix()` CSS support)
+- Google Chrome (version 111+) or Firefox (version 109+)
 - Python 3 with Pillow (only needed for regenerating icons)
 
 ### Architecture
@@ -169,8 +199,8 @@ The extension is zero-dependency — no npm, no build step, no bundled libraries
 | Python syntax highlighter | `viewer.js` | Tokenizes and highlights keywords, builtins, strings, comments, decorators, numbers, and booleans |
 | ANSI parser | `viewer.js` | Converts ANSI escape codes (including 256-color and bold/italic/underline) to styled HTML spans |
 | Notebook viewer | `viewer.js` | Parses `.ipynb` JSON, renders cells, handles edit mode, download, theme/line-number persistence |
-| Content script | `content_script.js` | Detects `.ipynb` page loads, extracts JSON, stores in `chrome.storage`, and messages the background worker |
-| Background worker | `background.js` | Receives messages from content script and redirects the tab to the viewer page |
+| Content script | `content_script.js` | Detects `.ipynb` page loads, extracts JSON, stores in extension storage, and messages the background script |
+| Background script | `background.js` | Receives messages from content script and redirects the tab to the viewer page |
 
 ### Regenerating icons
 
@@ -192,7 +222,7 @@ logo.resize((256, 256), Image.LANCZOS).save('chrome-extension/icons/logo.png')
 
 ### Testing
 
-1. Load the extension in Chrome (see [Installation](#installation)).
+1. Load the extension in Chrome or Firefox (see [Installation](#installation)).
 2. Open `test_notebook.ipynb` in the viewer to verify rendering of markdown, code, images, HTML output, error tracebacks, and stream output.
 3. Test each theme, toggle line numbers, edit a cell, and download the result.
 

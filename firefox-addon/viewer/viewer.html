@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="github-theme">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JupyLens - Jupyter Notebook Viewer & Editor</title>
+  <link rel="stylesheet" href="viewer.css">
+</head>
+<body>
+  <div class="toolbar" id="toolbar">
+    <div class="toolbar-left">
+      <img src="../icons/logo.png" alt="Logo" class="toolbar-logo">
+      <span class="toolbar-title" id="toolbar-title">JupyLens</span>
+    </div>
+    <div class="toolbar-right">
+      <label class="toolbar-label" for="theme-select">Theme</label>
+      <select id="theme-select" class="toolbar-select">
+        <option value="github-theme">GitHub Theme</option>
+        <option value="one-dark-pro">One Dark Pro</option>
+        <option value="dracula">Dracula</option>
+        <option value="monokai-pro">Monokai Pro</option>
+        <option value="tokyo-night">Tokyo Night</option>
+        <option value="ayu">Ayu</option>
+        <option value="one-monokai">One Monokai</option>
+        <option value="rose-pine">Rosé Pine</option>
+        <option value="shades-of-purple">Shades of Purple</option>
+        <option value="winter-is-coming">Winter Is Coming</option>
+        <option value="solarized-light">Solarized Light</option>
+        <option value="solarized-dark">Solarized Dark</option>
+        <option value="nord">Nord</option>
+      </select>
+      <button id="btn-line-nums" class="toolbar-btn" title="Toggle line numbers">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M2.5 1a.5.5 0 01.5.5v13a.5.5 0 01-1 0v-13a.5.5 0 01.5-.5zm3 3h9a.5.5 0 010 1h-9a.5.5 0 010-1zm0 4h9a.5.5 0 010 1h-9a.5.5 0 010-1zm0 4h9a.5.5 0 010 1h-9a.5.5 0 010-1zM1 4.5a.5.5 0 01.5-.5h1a.5.5 0 010 1h-1a.5.5 0 01-.5-.5zm0 4a.5.5 0 01.5-.5h1a.5.5 0 010 1h-1a.5.5 0 01-.5-.5zm0 4a.5.5 0 01.5-.5h1a.5.5 0 010 1h-1a.5.5 0 01-.5-.5z"/></svg>
+        Line Number
+      </button>
+      <button id="btn-open" class="toolbar-btn" title="Open Notebook">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3.5 2A1.5 1.5 0 002 3.5v9A1.5 1.5 0 003.5 14h9a1.5 1.5 0 001.5-1.5V6.621a1.5 1.5 0 00-.44-1.06L10.44 2.44A1.5 1.5 0 009.378 2H3.5zm0 1h5.878a.5.5 0 01.354.146l3.122 3.122a.5.5 0 01.146.354V12.5a.5.5 0 01-.5.5h-9a.5.5 0 01-.5-.5v-9a.5.5 0 01.5-.5z"/></svg>
+        Open
+      </button>
+      <button id="btn-download" class="toolbar-btn hidden" title="Download Modified Notebook">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 12l-4-4h2.5V3h3v5H12L8 12zm-5 1h10v1H3v-1z"/></svg>
+        Download
+      </button>
+      <input type="file" id="file-input" accept=".ipynb" class="hidden">
+    </div>
+  </div>
+
+  <main class="main-content" id="main-content">
+    <div class="dropzone" id="dropzone">
+      <img src="../icons/logo.png" alt="Logo" class="dropzone-logo">
+      <h2 class="dropzone-title">Open a Jupyter Notebook</h2>
+      <p class="dropzone-text">Drag & drop an <strong>.ipynb</strong> file here, or click to browse</p>
+      <button class="dropzone-btn" id="dropzone-btn">Choose File</button>
+    </div>
+    <div id="notebook-container" class="notebook-container hidden"></div>
+  </main>
+
+  <script src="viewer.js"></script>
+</body>
+</html>
